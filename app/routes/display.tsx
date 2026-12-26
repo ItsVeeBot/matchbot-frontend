@@ -34,33 +34,40 @@ export function PlayerDisplay({playerId}: {playerId: string}) {
 
     // Handle incoming commands from the server
     useEffect(()=>{
+        const handleVisible = (room: string, visibility: boolean) => {
+            if (room === playerId) setVisible(visibility)
+        }
+        const handleTriangle = (room: string, state: boolean) => {
+            if (room === playerId) setTriangle(state)
+        }
+        const handleCircle = (room: string, state: boolean) => {
+            if (room === playerId) setCircle(state)
+        }
+        const handleLocked = (room: string, state: boolean) => {
+            if (room === playerId) setLocked(state)
+        }
+        const handleName = (room: string, text: string) => {
+            if (room === playerId) setPlayerName(text)
+        }
+        const handleSubmit = (room: string, text: string) => {
+            if (room === playerId) setCardText(text)
+        }
+
         socket.emit("subscribe", playerId)
-        socket.on("setVisible", (_, visibility: boolean)=>{
-            setVisible(visibility)
-        })
-        socket.on("setTriangle", (_, state: boolean)=>{
-            setTriangle(state)
-        })
-        socket.on("setCircle", (_, state: boolean)=>{
-            setCircle(state)
-        })
-        socket.on("setLocked", (_, state: boolean)=>{
-            setLocked(state)
-        })
-        socket.on("setName", (_, text: string)=>{
-            setPlayerName(text)
-        })
-        socket.on("submit", (_, text: string)=>{
-            setCardText(text)
-        })
+        socket.on("setVisible", handleVisible)
+        socket.on("setTriangle", handleTriangle)
+        socket.on("setCircle", handleCircle)
+        socket.on("setLocked", handleLocked)
+        socket.on("setName", handleName)
+        socket.on("submit", handleSubmit)
 
         return () => {
-            socket.off("setVisible")
-            socket.off("setTriangle")
-            socket.off("setCircle")
-            socket.off("setLocked")
-            socket.off("setName")
-            socket.off("submit")
+            socket.off("setVisible", handleVisible)
+            socket.off("setTriangle", handleTriangle)
+            socket.off("setCircle", handleCircle)
+            socket.off("setLocked", handleLocked)
+            socket.off("setName", handleName)
+            socket.off("submit", handleSubmit)
         }
     }, [playerId])
 
