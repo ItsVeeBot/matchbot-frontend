@@ -11,8 +11,11 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Display({params}: Route.ComponentProps) {
+    return <PlayerDisplay playerId={params.playerId} />;
+}
 
-    if(params.playerId.toLowerCase()==="all"){
+export function PlayerDisplay({playerId}: {playerId: string}) {
+    if(playerId.toLowerCase()==="all"){
         return(
         <>
             no.
@@ -21,7 +24,7 @@ export default function Display({params}: Route.ComponentProps) {
     }
 
     const [visible, setVisible] = useState(false)
-    const [playerName, setPlayerName] = useState("Panelist "+params.playerId)
+    const [playerName, setPlayerName] = useState("Panelist "+playerId)
     const [cardText, setCardText] = useState("...")
     const [triangle, setTriangle] = useState(false)
     const [circle, setCircle] = useState(false)
@@ -31,7 +34,7 @@ export default function Display({params}: Route.ComponentProps) {
 
     // Handle incoming commands from the server
     useEffect(()=>{
-        socket.emit("subscribe", params.playerId)
+        socket.emit("subscribe", playerId)
         socket.on("setVisible", (_, visibility: boolean)=>{
             setVisible(visibility)
         })
@@ -59,7 +62,7 @@ export default function Display({params}: Route.ComponentProps) {
             socket.off("setName")
             socket.off("submit")
         }
-    }, [])
+    }, [playerId])
 
     // useSpring updates when `visible` changes if we pass an object that references it
     const props = useSpring({
