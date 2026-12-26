@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Route } from "./+types/home";
 import { PlayerDisplay } from "./display";
+import Sfx from "./sfx";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -53,5 +54,6 @@ export default function Home() {
         <PlayerDisplay playerId="6" />
       </div>
     </div>
+    <Sfx />
   </div>
 }
