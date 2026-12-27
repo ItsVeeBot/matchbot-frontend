@@ -9,11 +9,16 @@
 
 
 .speech-bubble {
-  position: relative; /* Essential for positioning the pseudo-element */
+  position: absolute;
+  top: -25%;
+  left: 50%;
+  transform: translateX(-50%);
   border-radius: 10px;
   padding: 15px;
-  margin: 20px; /* Example margin for spacing */
-  max-width: 300px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 40px);
+  overflow-wrap: anywhere;
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
 }
 

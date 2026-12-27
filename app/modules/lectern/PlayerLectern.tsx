@@ -18,9 +18,9 @@ export default function PlayerLectern(props: PlayerLecternProps){
     }
 
     return(
-        <div className="flex flex-col items-center">
+        <div className="relative flex flex-col items-center">
             {props.playerAnswer &&
-                    <div className="bg-amber-200 speech-bubble text-8xl">
+                    <div className="bg-amber-200 speech-bubble break-words text-8xl text-center">
                         {props.playerAnswer}
                     </div>
             }

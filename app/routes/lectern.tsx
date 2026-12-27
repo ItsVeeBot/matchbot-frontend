@@ -16,7 +16,7 @@ export default function Lectern(){
     const [circleName, setCircleName] = useState("Circle")
     const [triangleImageUrl, setTriangleImageUrl] = useState("MGLogo.webp")
     const [circleImageUrl, setCircleImageUrl] = useState("MGLogo.webp")
-    const [triangleAnswer, setTriangleAnswer] = useState("")
+    const [triangleAnswer, setTriangleAnswer] = useState("But then some more text")
     const [circleAnswer, setCircleAnswer] = useState("")
 
     useEffect(()=>{
